@@ -23,7 +23,7 @@
 // Uncomment for correct board
 /////////////////////////////////
 
-//#define ESPink_V2 // LáskaKit ESPInk 2.x, ESP32-WROOM-32, ADC battery measurement
+#define ESPink_V2 // LáskaKit ESPInk 2.x, ESP32-WROOM-32, ADC battery measurement
 //#define ESPink_V3 // LáskaKit ESPInk 3.0-3.4, ESP32-S3, with FuelGauge, about 100 pcs
 //#define ESPink_V35 // LáskaKit ESPInk 3.5, ESP32-S3, ADC battery measurement, extra buton
 //#define ESP32S3Adapter // LáskaKit ESP32-S3 with adapter for 6/7 color ePaper displays
@@ -32,7 +32,7 @@
 //#define SEEEDSTUDIO_XIAO_EDDB_ESP32S3 //Development board distributed as part of the TRMNL 7.5" (OG) DIY Kit 
 //#define MakerBadge_revB // also works with A and C
 //#define MakerBadge_revD
-//#define REMAP_SPI
+#define REMAP_SPI
 //#define TTGO_T5_v23 // tested only with 2.13" variant
 //#define CROWPANEL_ESP32S3_579 // Elecrow CrowPanel 5.79" 272x792, ESP32-S3-WROOM-1
 //#define CROWPANEL_ESP32S3_42  // Elecrow CrowPanel 4.2" 400x300, ESP32-S3-WROOM-1
@@ -50,7 +50,7 @@
 //////////////////////////////////////////////////////////////
 
 //#define TYPE_BW // black and white
-//#define TYPE_3C // 3 colors - black, white and red/yellow
+#define TYPE_3C // 3 colors - black, white and red/yellow
 //#define TYPE_4C // 4 colors - black, white, red and yellow
 //#define TYPE_GRAYSCALE // grayscale - 4 colors
 //#define TYPE_7C // 7 colors
@@ -86,6 +86,7 @@
 
 // 3C
 //#define D_GDEY0154Z90   // 200x200, 1.54"
+#define D_WS27RBW176264 // 176x264, 2.7"
 //#define D_WS42YBW400300 // 400x300, 4.2"
 //#define D_GDEQ042Z21    // 400x300, 4.2"
 //#define D_GDEY042Z98    // 400x300, 4.2"
@@ -128,10 +129,10 @@
 ////////////
 
 #ifdef ESPink_V2
-  #define PIN_SS 5
-  #define PIN_DC 17
-  #define PIN_RST 16
-  #define PIN_BUSY 4
+  #define PIN_SS 15
+  #define PIN_DC 27
+  #define PIN_RST 26
+  #define PIN_BUSY 25
   #define PIN_CS2 35
   #define ePaperPowerPin 2
 
@@ -258,8 +259,8 @@
 
 #ifdef REMAP_SPI
   #define PIN_SPI_CLK 13  // CLK
-  #define PIN_SPI_MISO 14 // unused
-  #define PIN_SPI_MOSI 12 // DIN
+  #define PIN_SPI_MISO 12 // unused
+  #define PIN_SPI_MOSI 14 // DIN
   #define PIN_SPI_SS 15   // unused
 #endif
 
@@ -403,6 +404,10 @@ GxEPD2_4G_4G<GxEPD2_750_GDEY075T7, GxEPD2_750_GDEY075T7::HEIGHT / 2> display(GxE
 // GDEY0154Z90 - 3C, 200x200px, 1.54"
 #elif defined D_GDEY0154Z90
 GxEPD2_3C<GxEPD2_154_Z90c, GxEPD2_154_Z90c::HEIGHT> display(GxEPD2_154_Z90c(PIN_SS, PIN_DC, PIN_RST, PIN_BUSY));
+
+// D_WS27RBW176264 - 3C, 176x264px, 2.7"
+#elif defined D_WS27RBW176264
+GxEPD2_3C<GxEPD2_270c, GxEPD2_270c::HEIGHT> display(GxEPD2_270c(PIN_SS, PIN_DC, PIN_RST, PIN_BUSY));
 
 // WS42YBW400300 - 3C, 400x300px, 4.2"
 #elif defined D_WS42YBW400300
